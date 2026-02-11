@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STN Food - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>STN Food Admin</h1>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#orders">Orders</a>
+                <a href="#products">Products</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="sidebar">
+            <h3>Admin Panel</h3>
+            <ul>
+                <li><a href="#dashboard" onclick="showDashboard()"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#orders" onclick="showOrders()"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li><a href="#products" onclick="showProducts()"><i class="fas fa-utensils"></i> Products</a></li>
+                <li><a href="#categories" onclick="showCategories()"><i class="fas fa-tags"></i> Categories</a></li>
+                <li><a href="#users" onclick="showUsers()"><i class="fas fa-users"></i> Users</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div id="dashboardContent" class="content-section">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <p id="totalOrders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="totalRevenue">0 TZS</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Products</h3>
+                        <p id="totalProducts">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ordersContent" class="content-section" style="display: none;">
+                <h2>Orders</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <!-- Orders loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="productsContent" class="content-section" style="display: none;">
+                <h2>Products</h2>
+                <button class="btn-primary" onclick="showAddProductModal()">Add Product</button>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <!-- Products loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="categoriesContent" class="content-section" style="display: none;">
+                <h2>Categories</h2>
+                <button class="btn-primary" onclick="showAddCategoryModal()">Add Category</button>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories loaded via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('productModal')">&times;</span>
+            <h2 id="productModalTitle">Add Product</h2>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="productId">
+                <input type="text" id="productName" placeholder="Product Name" required>
+                <textarea id="productDescription" placeholder="Description"></textarea>
+                <input type="number" id="productPrice" placeholder="Price (TZS)" step="0.01" required>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                </select>
+                <div>
+                    <label>
+                        <input type="checkbox" id="productAvailable" checked> Available
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

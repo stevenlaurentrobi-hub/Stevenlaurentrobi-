@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SME Business Portal - Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span>SME Business Portal</span>
+                </div>
+                <div class="nav-links">
+                    <a href="Home.html" class="btn btn-outline btn-sm">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="loginpage.html" class="btn btn-primary btn-sm ml-2">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div style="max-width: 600px; margin: 40px auto;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h1>Create Account</h1>
+                    <p style="color: #999;">Join thousands of businesses using SME Portal</p>
+                </div>
+
+                <div class="card card-accent">
+                    <div class="card-header" style="text-align: center;">
+                        <h2>Business Registration</h2>
+                        <p style="color: #999; margin-top: 8px;">Fill in all fields to get started</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form id="registerForm">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Company Name</label>
+                                    <input type="text" id="companyName" class="form-input" placeholder="Your Company" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Business Type</label>
+                                    <select id="businessType" class="form-input" required>
+                                        <option>Select Type</option>
+                                        <option>Retail</option>
+                                        <option>Service</option>
+                                        <option>Manufacturing</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" id="fullName" class="form-input" placeholder="Your Name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Position</label>
+                                    <input type="text" id="position" class="form-input" placeholder="Job Title" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" id="email" class="form-input" placeholder="email@example.com" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="phone" id="phone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="password" class="form-input" placeholder="Create a password" required>
+                                <div id="passwordStrength" style="height: 4px; background: #e5e7eb; margin-top: 8px; border-radius: 2px;"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm password" required>
+                                <div class="form-feedback"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="form-checkbox">
+                                    <input type="checkbox" id="terms" required>
+                                    <label for="terms">I agree to Terms and Conditions</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="form-checkbox">
+                                    <input type="checkbox" id="newsletter">
+                                    <label for="newsletter">Subscribe to our newsletter</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full btn-lg">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <p style="color: #999;">Already have an account? <a href="loginpage.html" style="font-weight: 600;">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="grid-3">
+                <div>
+                    <div class="logo" style="margin-bottom: 16px;">
+                        <div class="logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>SME Business Portal</span>
+                    </div>
+                    <p style="color: #999;">Empowering businesses with smart solutions.</p>
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 16px;">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="Home.html">Home</a></li>
+                        <li style="margin-bottom: 8px;"><a href="loginpage.html">Login</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#">Pricing</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 16px;">Contact</h3>
+                    <ul style="list-style: none; color: #999;">
+                        <li style="margin-bottom: 8px;"><i class="fas fa-envelope mr-2"></i> support@smeportal.com</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-phone mr-2"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Business Ave</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top" style="margin-top: 32px; padding-top: 32px; text-align: center; color: #999;">
+                <p>&copy; 2024 SME Business Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                companyName: document.getElementById('companyName').value,
+                businessType: document.getElementById('businessType').value,
+                fullName: document.getElementById('fullName').value,
+                position: document.getElementById('position').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                terms: document.getElementById('terms').checked,
+                newsletter: document.getElementById('newsletter').checked
+            };
+            
+            if (formData.password !== formData.confirmPassword) {
+                showError('confirmPassword', 'Passwords do not match');
+                return;
+            }
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitBtn.disabled = true;
+            
+            setTimeout(async () => {
+                try {
+                    const response = await fetch('/backend/register.php', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok && data.ok) {
+                        submitBtn.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+                        submitBtn.classList.remove('btn-primary');
+                        submitBtn.classList.add('btn-secondary');
+                        
+                        localStorage.setItem('authToken', data.token);
+                        localStorage.setItem('userType', data.userType);
+                        localStorage.setItem('userName', data.fullName);
+                        
+                        setTimeout(() => {
+                            window.location.href = 'Home.html';
+                        }, 2000);
+                    } else {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        const msg = (data && data.message) ? data.message : 'Registration failed';
+                        showError('registerForm', msg);
+                    }
+                } catch (error) {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    showError('registerForm', 'Network error. Please try again.');
+                }
+            }, 1500);
+        });
+        
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            let strength = 0;
+            
+            if (password.length >= 8) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+            
+            const strengthBar = document.getElementById('passwordStrength');
+            strengthBar.style.width = `${strength}%`;
+            
+            if (strength < 50) {
+                strengthBar.style.background = '#ef4444';
+            } else if (strength < 75) {
+                strengthBar.style.background = '#f59e0b';
+            } else {
+                strengthBar.style.background = '#10b981';
+            }
+        });
+        
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            if (field.parentElement.querySelector('.form-feedback')) {
+                const feedback = field.parentElement.querySelector('.form-feedback');
+                feedback.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                feedback.className = 'form-feedback error';
+            }
+        }
+    </script>
+
+    <style>
+        .mr-2 { margin-right: 8px; }
+    </style>
+</body>
+</html>

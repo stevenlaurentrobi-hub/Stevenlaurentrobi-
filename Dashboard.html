@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SME Business Portal - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div style="background: linear-gradient(135deg, #2563eb, #10b981); color: white; padding: 12px; text-align: center; font-size: 14px;">
+        <span id="statusMsg">Loading your dashboard...</span>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span>SME Business Portal</span>
+                </div>
+                <div class="nav-links">
+                    <a href="Home.html" class="btn btn-outline btn-sm">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" onclick="logout()" class="btn btn-primary btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 32px 0 24px; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb;">
+                <div>
+                    <h1 style="margin-bottom: 4px;">Dashboard</h1>
+                    <p style="color: #999; margin: 0;">Welcome to your business management portal</p>
+                </div>
+                <button onclick="refreshData()" class="btn btn-outline btn-sm">
+                    <i class="fas fa-sync"></i> Refresh
+                </button>
+            </div>
+
+            <!-- Statistics Grid -->
+            <div class="grid-3" style="margin-bottom: 32px;">
+                <div class="card" style="border-left: 4px solid var(--blue);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p style="color: #999; margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase;">Total Revenue</p>
+                            <p style="font-size: 28px; font-weight: 700; margin: 0;">$45,230</p>
+                        </div>
+                        <div style="font-size: 32px; color: var(--blue); opacity: 0.2;">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <p style="color: #10b981; font-size: 12px; margin-top: 12px;"><i class="fas fa-arrow-up"></i> +12% from last month</p>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--green);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p style="color: #999; margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase;">Total Orders</p>
+                            <p style="font-size: 28px; font-weight: 700; margin: 0;">1,234</p>
+                        </div>
+                        <div style="font-size: 32px; color: var(--green); opacity: 0.2;">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <p style="color: #10b981; font-size: 12px; margin-top: 12px;"><i class="fas fa-arrow-up"></i> +8% from last month</p>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--gold);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p style="color: #999; margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase;">Customers</p>
+                            <p style="font-size: 28px; font-weight: 700; margin: 0;">856</p>
+                        </div>
+                        <div style="font-size: 32px; color: var(--gold); opacity: 0.2;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <p style="color: #10b981; font-size: 12px; margin-top: 12px;"><i class="fas fa-arrow-up"></i> +5% from last month</p>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Content -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-bottom: 32px;">
+                <!-- Recent Orders -->
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h2 style="margin: 0;">Recent Orders</h2>
+                        <a href="#" style="font-size: 14px; color: var(--blue);">View All</a>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #e5e7eb;">
+                                    <th style="text-align: left; padding: 12px; color: #999; font-weight: 600; font-size: 12px;">Order ID</th>
+                                    <th style="text-align: left; padding: 12px; color: #999; font-weight: 600; font-size: 12px;">Customer</th>
+                                    <th style="text-align: left; padding: 12px; color: #999; font-weight: 600; font-size: 12px;">Amount</th>
+                                    <th style="text-align: left; padding: 12px; color: #999; font-weight: 600; font-size: 12px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px; font-weight: 600;">#ORD-001</td>
+                                    <td style="padding: 12px;">John Smith</td>
+                                    <td style="padding: 12px;">$1,250</td>
+                                    <td style="padding: 12px;"><span style="background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Completed</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px; font-weight: 600;">#ORD-002</td>
+                                    <td style="padding: 12px;">Sarah Johnson</td>
+                                    <td style="padding: 12px;">$890</td>
+                                    <td style="padding: 12px;"><span style="background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Pending</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px; font-weight: 600;">#ORD-003</td>
+                                    <td style="padding: 12px;">Michael Brown</td>
+                                    <td style="padding: 12px;">$2,340</td>
+                                    <td style="padding: 12px;"><span style="background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Processing</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Sidebar -->
+                <div>
+                    <div class="card">
+                        <h3 style="margin-top: 0;">Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <button class="btn btn-primary btn-full" onclick="quickAction('new-order')">
+                                <i class="fas fa-plus"></i> New Order
+                            </button>
+                            <button class="btn btn-outline btn-full" onclick="quickAction('inventory')">
+                                <i class="fas fa-box"></i> Check Inventory
+                            </button>
+                            <button class="btn btn-outline btn-full" onclick="quickAction('report')">
+                                <i class="fas fa-file"></i> Generate Report
+                            </button>
+                            <button class="btn btn-outline btn-full" onclick="quickAction('settings')">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 24px;">
+                        <h3 style="margin-top: 0;">Inventory Status</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <p style="margin: 0; color: #999;">In Stock</p>
+                            <p style="margin: 0; font-weight: 600;">87%</p>
+                        </div>
+                        <div style="height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 87%; background: linear-gradient(90deg, var(--blue), var(--green));"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Section -->
+            <div class="card">
+                <h2 style="margin-top: 0;">Recent Activity</h2>
+                <div>
+                    <div style="display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e5e7eb;">
+                        <div style="width: 40px; height: 40px; background: #dbeafe; color: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 4px 0; font-weight: 600;">Order #ORD-001 Completed</p>
+                            <p style="margin: 0; color: #999; font-size: 12px;">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e5e7eb;">
+                        <div style="width: 40px; height: 40px; background: #fef3c7; color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-exclamation"></i>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 4px 0; font-weight: 600;">Low Stock Alert - Product A</p>
+                            <p style="margin: 0; color: #999; font-size: 12px;">4 hours ago</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 16px; padding: 16px 0;">
+                        <div style="width: 40px; height: 40px; background: #d1fae5; color: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 4px 0; font-weight: 600;">New Customer Registration</p>
+                            <p style="margin: 0; color: #999; font-size: 12px;">6 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="text-align: center; color: #999;">
+                <p>&copy; 2024 SME Business Portal. All rights reserved.</p>
+                <p style="font-size: 12px;">Helping businesses thrive with smart technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check authentication
+        function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            const userName = localStorage.getItem('userName');
+            
+            if (!token || !userName) {
+                window.location.href = 'loginpage.html';
+                return;
+            }
+            
+            document.getElementById('statusMsg').textContent = `Welcome, ${userName}!`;
+        }
+        
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userType');
+            localStorage.removeItem('userName');
+            
+            window.location.href = 'Home.html';
+        }
+        
+        function refreshData() {
+            alert('Dashboard refreshed!');
+        }
+        
+        function quickAction(action) {
+            const messages = {
+                'new-order': 'Opening new order form...',
+                'inventory': 'Loading inventory page...',
+                'report': 'Generating report...',
+                'settings': 'Opening settings...'
+            };
+            alert(messages[action] || 'Action performed!');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+    </script>
+
+    <style>
+        @media (max-width: 768px) {
+            [style*="grid-template-columns: 2fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</body>
+</html>
